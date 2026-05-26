@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Come Sano, Muévete Chile! — IND</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #e12a00;
+    --azul: #3962b5;
+    --azul-oscuro: #1e3d8f;
+    --blanco: #ffffff;
+    --gris-claro: #f4f4f4;
+    --texto: #1a1a2e;
+    --rojo-light: #ffeee9;
+    --azul-light: #eef2fc;
+    --verde: #2e7d32;
+    --verde-light: #e8f5e9;
+    --amarillo: #f9a825;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #f0f2f8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ═══ HEADER ═══ */
+  .site-header {
+    width: 100%;
+    background: var(--azul-oscuro);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+  }
+
+  .header-logos {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-ind {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-right: 1px solid rgba(255,255,255,0.25);
+    padding-right: 14px;
+  }
+
+  .logo-ind-badge {
+    width: 40px; height: 40px;
+    background: var(--blanco);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 1px;
+    padding: 4px;
+  }
+  .logo-ind-badge .flag-stripe {
+    width: 100%; height: 10px; border-radius: 2px;
+  }
+  .logo-ind-badge .flag-stripe.red { background: var(--rojo); }
+  .logo-ind-badge .flag-stripe.blue { background: var(--azul); }
+
+  .logo-ind-text { color: white; }
+  .logo-ind-text .inst { font-size: 9px; opacity: 0.7; letter-spacing: 0.5px; text-transform: uppercase; }
+  .logo-ind-text .name { font-size: 12px; font-weight: 700; line-height: 1.1; }
+
+  .logo-amc {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .amc-badge {
+    background: var(--rojo);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+  .amc-badge span { color: var(--amarillo); }
+  .amc-year {
+    color: rgba(255,255,255,0.6);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .header-program {
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    text-align: right;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .header-program strong {
+    display: block;
+    color: white;
+    font-size: 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ═══ WRAPPER ═══ */
+  .game-wrapper {
+    width: 100%;
+    max-width: 680px;
+    padding: 0 0 40px;
+  }
+
+  /* ═══ SCREENS ═══ */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ═══ HERO BANNER ═══ */
+  .hero-banner {
+    background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul) 60%, #5a7fd4 100%);
+    padding: 32px 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: var(--rojo);
+    opacity: 0.12;
+    border-radius: 50%;
+  }
+  .hero-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 160px; height: 160px;
+    background: white;
+    opacity: 0.05;
+    border-radius: 50%;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--rojo);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 46px;
+    color: white;
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero-title .accent { color: var(--amarillo); }
+  .hero-title .red { color: #ff6b4a; }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.8);
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+  }
+
+  .hero-emojis {
+    font-size: 40px;
+    position: absolute;
+    right: 28px;
+    top: 28px;
+    line-height: 1.3;
+    text-align: right;
+  }
+
+  /* ═══ FORM CARD ═══ */
+  .form-section {
+    background: white;
+    padding: 28px;
+    border-bottom: 1px solid #e8e8e8;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    text-transform: uppercase;
+    color: var(--azul-oscuro);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    width: 5px;
+    height: 24px;
+    background: var(--rojo);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .section-sub {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 22px;
+    margin-left: 15px;
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-row { margin-bottom: 14px; }
+  .form-row.full { grid-column: 1 / -1; }
+
+  .form-row label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--azul-oscuro);
+    margin-bottom: 6px;
+  }
+
+  .form-row input,
+  .form-row select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid #dde2ee;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: 'Barlow', sans-serif;
+    color: var(--texto);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  .form-row input:focus,
+  .form-row select:focus {
+    outline: none;
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(57,98,181,0.12);
+  }
+
+  .sel-wrap { position: relative; }
+  .sel-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--azul);
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  /* ═══ BUTTONS ═══ */
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    margin-top: 18px;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(0.98); }
+
+  .btn-rojo {
+    background: var(--rojo);
+    color: white;
+    box-shadow: 0 4px 16px rgba(225,42,0,0.35);
+  }
+  .btn-azul {
+    background: var(--azul-oscuro);
+    color: white;
+    box-shadow: 0 4px 16px rgba(30,61,143,0.3);
+  }
+  .btn-outline {
+    background: white;
+    color: var(--azul-oscuro);
+    border: 2px solid var(--azul-oscuro);
+    box-shadow: none;
+    font-size: 16px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+
+  .err-msg {
+    color: var(--rojo);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+    display: none;
+    padding: 8px 12px;
+    background: var(--rojo-light);
+    border-radius: 6px;
+    border-left: 3px solid var(--rojo);
+  }
+
+  /* ═══ IMC SCREEN ═══ */
+  .imc-hero {
+    padding: 24px 28px 0;
+    background: white;
+  }
+
+  .imc-greeting {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 34px;
+    text-transform: uppercase;
+    color: var(--azul-oscuro);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .imc-greeting .name-highlight {
+    color: var(--rojo);
+  }
+
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-box {
+    background: var(--azul-light);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    border-top: 3px solid var(--azul);
+  }
+  .stat-box .val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--azul-oscuro);
+    line-height: 1;
+  }
+  .stat-box .lbl {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #6680b0;
+    margin-top: 3px;
+  }
+
+  .imc-card {
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .imc-num-big {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 58px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .imc-info .cat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+  .imc-info .lbl-imc {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .imc-info .desc {
+    font-size: 13px;
+    margin-top: 6px;
+    line-height: 1.5;
+    opacity: 0.85;
+  }
+
+  .cals-target {
+    background: var(--azul-oscuro);
+    color: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .cals-target .label-ct {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .cals-target .value-ct {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 38px;
+    color: var(--amarillo);
+    line-height: 1;
+  }
+  .cals-target .meta-tag {
+    background: var(--rojo);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .cals-target .sub-ct {
+    font-size: 11px;
+    opacity: 0.6;
+    margin-top: 2px;
+  }
+
+  .imc-actions {
+    background: white;
+    padding: 0 28px 24px;
+  }
+
+  /* ═══ GAME HUD ═══ */
+  .game-hud {
+    background: var(--azul-oscuro);
+    padding: 12px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: sticky;
+    top: 64px;
+    z-index: 50;
+  }
+
+  .hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hud-item .h-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 26px;
+    color: white;
+    line-height: 1;
+  }
+  .hud-item .h-lbl {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .hud-item.puntos .h-val { color: var(--amarillo); }
+  .hud-item.vidas .h-val { color: #ff6b4a; }
+  .hud-item.tiempo .h-val { color: #7ee8a2; }
+  .hud-item.cals .h-val { color: white; }
+
+  .hud-bar-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hud-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .hud-bar-labels .left { color: rgba(255,255,255,0.6); }
+  .hud-bar-labels .right { color: var(--amarillo); }
+
+  .hud-bar-track {
+    background: rgba(255,255,255,0.15);
+    border-radius: 6px;
+    height: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hud-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #7ee8a2, var(--amarillo));
+    border-radius: 6px;
+    transition: width 0.4s;
+    position: relative;
+  }
+  .hud-bar-fill.lleno { background: var(--amarillo); }
+
+  /* ═══ CANVAS AREA ═══ */
+  .canvas-wrap { position: relative; }
+  #game-canvas {
+    width: 100%;
+    display: block;
+  }
+
+  .game-feedback {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    text-align: center;
+    padding: 6px 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    min-height: 34px;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+
+  /* ═══ RESULT SCREEN ═══ */
+  .result-hero {
+    background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
+    padding: 28px 28px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-hero::after {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 180px; height: 180px;
+    background: var(--rojo);
+    opacity: 0.1;
+    border-radius: 50%;
+  }
+
+  .result-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 42px;
+    text-transform: uppercase;
+    color: white;
+    line-height: 1;
+    position: relative;
+  }
+  .result-title .accent { color: var(--amarillo); }
+  .result-stars { font-size: 32px; margin: 10px 0 4px; }
+  .result-sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+  }
+
+  .result-body {
+    background: white;
+    padding: 24px 28px;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .res-stat {
+    background: var(--gris-claro);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    border-top: 3px solid var(--azul);
+  }
+  .res-stat.rojo { border-top-color: var(--rojo); }
+  .res-stat.verde { border-top-color: var(--verde); }
+  .res-stat.amarillo { border-top-color: var(--amarillo); }
+  .res-stat .rv {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    color: var(--azul-oscuro);
+    line-height: 1;
+  }
+  .res-stat .rl {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #888;
+    margin-top: 3px;
+  }
+
+  .analysis-panel {
+    background: linear-gradient(135deg, var(--azul-light), var(--verde-light));
+    border-radius: 12px;
+    padding: 18px 20px;
+    border-left: 4px solid var(--azul);
+    margin-bottom: 16px;
+  }
+  .analysis-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--azul-oscuro);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .analysis-text {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .tips-list { list-style: none; }
+  .tips-list li {
+    font-size: 13px;
+    color: #444;
+    padding: 5px 0 5px 22px;
+    position: relative;
+    border-bottom: 1px solid rgba(57,98,181,0.08);
+  }
+  .tips-list li:last-child { border-bottom: none; }
+  .tips-list li::before {
+    content: '▶';
+    color: var(--rojo);
+    position: absolute;
+    left: 0;
+    font-size: 9px;
+    top: 8px;
+  }
+
+  .ind-footer {
+    background: var(--azul-oscuro);
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    text-align: center;
+    padding: 14px;
+    letter-spacing: 0.3px;
+  }
+  .ind-footer strong { color: rgba(255,255,255,0.8); }
+
+  @media (max-width: 480px) {
+    .hero-title { font-size: 36px; }
+    .hero-emojis { font-size: 30px; top: 20px; right: 16px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .stats-strip { grid-template-columns: repeat(3, 1fr); }
+    .hud-item .h-val { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-logos">
+    <div class="logo-ind">
+      <div class="logo-ind-badge">
+        <div class="flag-stripe blue"></div>
+        <div class="flag-stripe red"></div>
+      </div>
+      <div class="logo-ind-text">
+        <div class="inst">Instituto Nacional de</div>
+        <div class="name">Deportes Chile</div>
+      </div>
+    </div>
+    <div class="logo-amc">
+      <div class="amc-badge">A <span>MOVER</span><br>CHILE</div>
+      <div class="amc-year">2030</div>
+    </div>
+  </div>
+  <div class="header-program">
+    <strong>Deporte Formativo</strong>
+    Programa de Nutrición
+  </div>
+</header>
+
+<div class="game-wrapper">
+
+  <!-- ═══ PANTALLA 1: FORMULARIO ═══ -->
+  <div id="form-screen" class="screen active">
+    <div class="hero-banner">
+      <div class="hero-tag">Programa Nutrición 2030</div>
+      <div class="hero-title">
+        ¡Come <span class="accent">Sano</span>,<br>
+        Muévete <span class="red">Chile!</span>
+      </div>
+      <div class="hero-sub">Calcula tu IMC y alcanza tu meta de calorías saludables</div>
+      <div class="hero-emojis">🥗🏃<br>🍎💪</div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-title">Tus datos</div>
+      <div class="section-sub">Para calcular tu IMC y meta calórica personalizada</div>
+
+      <div class="form-row">
+        <label>¿Cómo te llamas?</label>
+        <input type="text" id="inp-nombre" placeholder="Escribe tu nombre" maxlength="30" />
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Edad (años)</label>
+          <input type="number" id="inp-edad" placeholder="ej: 12" min="6" max="17" />
+        </div>
+        <div class="form-row">
+          <label>Sexo</label>
+          <div class="sel-wrap">
+            <select id="inp-sexo">
+              <option value="">— Elige —</option>
+              <option value="M">Niño</option>
+              <option value="F">Niña</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Peso (kg)</label>
+          <input type="number" id="inp-peso" placeholder="ej: 45" min="15" max="150" step="0.1" />
+        </div>
+        <div class="form-row">
+          <label>Estatura (cm)</label>
+          <input type="number" id="inp-talla" placeholder="ej: 155" min="90" max="200" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Nivel de actividad física</label>
+        <div class="sel-wrap">
+          <select id="inp-actividad">
+            <option value="">— Elige —</option>
+            <option value="1.2">Muy poco (casi no hago deporte)</option>
+            <option value="1.375">Ligero (1–2 días por semana)</option>
+            <option value="1.55">Moderado (3–5 días por semana)</option>
+            <option value="1.725">Activo/a (6–7 días por semana)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="err-msg" id="form-err">⚠ Por favor completa todos los campos correctamente.</div>
+      <button class="btn btn-rojo" onclick="calcularIMC()">Calcular mi IMC y Jugar →</button>
+    </div>
+
+    <div class="ind-footer">
+      <strong>Instituto Nacional de Deportes de Chile</strong> · A Mover Chile 2030 · Deporte Formativo
+    </div>
+  </div>
+
+  <!-- ═══ PANTALLA 2: IMC ═══ -->
+  <div id="imc-screen" class="screen">
+    <div class="hero-banner" style="padding-bottom: 20px;">
+      <div class="hero-tag">Tu resumen</div>
+      <div class="hero-title" style="font-size: 36px;">
+        ¡Hola, <span id="imc-nombre-title" class="accent">Campeón</span>!
+      </div>
+      <div class="hero-sub">Aquí están tus datos antes de jugar</div>
+    </div>
+
+    <div class="imc-hero">
+      <div class="stats-strip" style="margin-top: 18px;">
+        <div class="stat-box">
+          <div class="val" id="r-peso">—</div>
+          <div class="lbl">Peso (kg)</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="r-talla">—</div>
+          <div class="lbl">Estatura (cm)</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="r-edad">—</div>
+          <div class="lbl">Edad</div>
+        </div>
+      </div>
+
+      <div class="imc-card" id="imc-card">
+        <div class="imc-num-big" id="imc-num">—</div>
+        <div class="imc-info">
+          <div class="lbl-imc">Índice de Masa Corporal</div>
+          <div class="cat" id="imc-cat">—</div>
+          <div class="desc" id="imc-desc">—</div>
+        </div>
+      </div>
+
+      <div class="cals-target">
+        <div>
+          <div class="label-ct">Tu meta calórica diaria</div>
+          <div class="value-ct" id="r-cals">—</div>
+          <div class="sub-ct">kcal recomendadas para ti hoy</div>
+        </div>
+        <div class="meta-tag">🎯 Meta</div>
+      </div>
+    </div>
+
+    <div class="imc-actions">
+      <button class="btn btn-rojo" onclick="iniciarJuego()">¡A Jugar Ahora! 🎮</button>
+      <button class="btn btn-outline" onclick="volver()">← Volver a mis datos</button>
+    </div>
+
+    <div class="ind-footer">
+      <strong>Instituto Nacional de Deportes de Chile</strong> · A Mover Chile 2030
+    </div>
+  </div>
+
+  <!-- ═══ PANTALLA 3: JUEGO ═══ -->
+  <div id="game-screen" class="screen">
+    <div class="game-hud">
+      <div class="hud-top">
+        <div class="hud-item puntos">
+          <div class="h-val" id="hud-puntos">0</div>
+          <div class="h-lbl">⭐ Puntos</div>
+        </div>
+        <div class="hud-item cals">
+          <div class="h-val" id="hud-cals">0</div>
+          <div class="h-lbl">🔥 Calorías</div>
+        </div>
+        <div class="hud-item vidas">
+          <div class="h-val" id="hud-vidas">3</div>
+          <div class="h-lbl">❤️ Vidas</div>
+        </div>
+        <div class="hud-item tiempo">
+          <div class="h-val" id="hud-tiempo">60</div>
+          <div class="h-lbl">⏱ Tiempo</div>
+        </div>
+      </div>
+      <div class="hud-bar-section">
+        <div class="hud-bar-labels">
+          <span class="left">Calorías reunidas</span>
+          <span class="right">Meta: <span id="hud-meta">0</span> kcal</span>
+        </div>
+        <div class="hud-bar-track">
+          <div class="hud-bar-fill" id="hud-bar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="game-canvas" height="440"></canvas>
+      <div class="game-feedback" id="game-msg"></div>
+    </div>
+  </div>
+
+  <!-- ═══ PANTALLA 4: RESULTADOS ═══ -->
+  <div id="result-screen" class="screen">
+    <div class="result-hero">
+      <div class="result-title" id="res-titulo">¡Bien <span class="accent">Hecho!</span></div>
+      <div class="result-stars" id="res-estrellas">⭐⭐⭐</div>
+      <div class="result-sub" id="res-sub">Completaste el desafío nutricional</div>
+    </div>
+
+    <div class="result-body">
+      <div class="result-grid">
+        <div class="res-stat amarillo">
+          <div class="rv" id="rs-puntos">0</div>
+          <div class="rl">Puntos</div>
+        </div>
+        <div class="res-stat">
+          <div class="rv" id="rs-cals">0</div>
+          <div class="rl">Calorías reunidas</div>
+        </div>
+        <div class="res-stat verde">
+          <div class="rv" id="rs-correctos">0</div>
+          <div class="rl">✅ Alimentos sanos</div>
+        </div>
+        <div class="res-stat rojo">
+          <div class="rv" id="rs-incorrectos">0</div>
+          <div class="rl">❌ Poco saludables</div>
+        </div>
+      </div>
+
+      <div class="analysis-panel">
+        <div class="analysis-title">📋 Análisis y recomendaciones</div>
+        <div class="analysis-text" id="res-analisis">—</div>
+        <ul class="tips-list" id="res-tips"></ul>
+      </div>
+
+      <button class="btn btn-rojo" onclick="repetirJuego()">¡Jugar de Nuevo! 🔄</button>
+      <button class="btn btn-outline" onclick="volver()">Cambiar mis datos ✏️</button>
+    </div>
+
+    <div class="ind-footer">
+      <strong>Instituto Nacional de Deportes de Chile</strong> · A Mover Chile 2030 · Deporte Formativo
+    </div>
+  </div>
+
+</div><!-- /game-wrapper -->
+
+<script>
+const FOODS = [
+  { emoji:'🍎', name:'Manzana', cal:95, healthy:true },
+  { emoji:'🍌', name:'Plátano', cal:105, healthy:true },
+  { emoji:'🍊', name:'Naranja', cal:62, healthy:true },
+  { emoji:'🍇', name:'Uvas', cal:69, healthy:true },
+  { emoji:'🍓', name:'Frutillas', cal:49, healthy:true },
+  { emoji:'🍒', name:'Cerezas', cal:50, healthy:true },
+  { emoji:'🥦', name:'Brócoli', cal:55, healthy:true },
+  { emoji:'🥕', name:'Zanahoria', cal:41, healthy:true },
+  { emoji:'🥗', name:'Ensalada', cal:35, healthy:true },
+  { emoji:'🍅', name:'Tomate', cal:22, healthy:true },
+  { emoji:'🥑', name:'Palta', cal:120, healthy:true },
+  { emoji:'🫐', name:'Arándanos', cal:57, healthy:true },
+  { emoji:'🥛', name:'Leche', cal:122, healthy:true },
+  { emoji:'🧀', name:'Quesillo', cal:113, healthy:true },
+  { emoji:'🥚', name:'Huevo', cal:78, healthy:true },
+  { emoji:'🐟', name:'Salmón', cal:132, healthy:true },
+  { emoji:'🍗', name:'Pollo', cal:165, healthy:true },
+  { emoji:'🌾', name:'Avena', cal:150, healthy:true },
+  { emoji:'🍞', name:'Pan integral', cal:69, healthy:true },
+  { emoji:'🌰', name:'Nueces', cal:90, healthy:true },
+  { emoji:'💧', name:'Agua', cal:0, healthy:true },
+  { emoji:'🫘', name:'Lentejas', cal:116, healthy:true },
+  { emoji:'🍕', name:'Pizza', cal:285, healthy:false },
+  { emoji:'🍔', name:'Hamburguesa', cal:350, healthy:false },
+  { emoji:'🍟', name:'Papas fritas', cal:312, healthy:false },
+  { emoji:'🌭', name:'Completo', cal:290, healthy:false },
+  { emoji:'🍩', name:'Donut', cal:253, healthy:false },
+  { emoji:'🍫', name:'Chocolate', cal:546, healthy:false },
+  { emoji:'🍬', name:'Caramelo', cal:394, healthy:false },
+  { emoji:'🧃', name:'Jugo envasado', cal:120, healthy:false },
+  { emoji:'🥤', name:'Bebida', cal:150, healthy:false },
+  { emoji:'🍰', name:'Torta', cal:340, healthy:false },
+  { emoji:'🍦', name:'Helado', cal:207, healthy:false },
+  { emoji:'🍿', name:'Palomitas', cal:375, healthy:false },
+];
+
+let GS = {};
+let PD = {};
+let raf;
+let timerInterval;
+
+function mostrar(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function volver() {
+  if (raf) cancelAnimationFrame(raf);
+  if (timerInterval) clearInterval(timerInterval);
+  mostrar('form-screen');
+}
+
+function calcularIMC() {
+  const nombre = document.getElementById('inp-nombre').value.trim();
+  const edad = parseFloat(document.getElementById('inp-edad').value);
+  const sexo = document.getElementById('inp-sexo').value;
+  const peso = parseFloat(document.getElementById('inp-peso').value);
+  const talla = parseFloat(document.getElementById('inp-talla').value);
+  const act = parseFloat(document.getElementById('inp-actividad').value);
+  const err = document.getElementById('form-err');
+
+  if (!nombre || isNaN(edad) || !sexo || isNaN(peso) || isNaN(talla) || isNaN(act) ||
+      edad < 6 || edad > 17 || peso < 15 || talla < 90) {
+    err.style.display = 'block';
+    return;
+  }
+  err.style.display = 'none';
+
+  const tallam = talla / 100;
+  const imc = peso / (tallam * tallam);
+
+  let tmb;
+  if (sexo === 'M') tmb = 88.36 + (13.4 * peso) + (4.8 * talla) - (5.7 * edad);
+  else tmb = 447.6 + (9.2 * peso) + (3.1 * talla) - (4.3 * edad);
+  const cals = Math.round(tmb * act);
+  const imcR = Math.round(imc * 10) / 10;
+
+  let cat, bgCard, colorCard, desc;
+  if (imcR < 18.5) {
+    cat = 'Bajo peso'; bgCard = '#fff9c4'; colorCard = '#e65100';
+    desc = 'Tu peso está un poco bajo. Comer alimentos variados y nutritivos te ayudará a crecer fuerte y sano.';
+  } else if (imcR < 25) {
+    cat = '¡Peso saludable! 🎉'; bgCard = '#e8f5e9'; colorCard = '#2e7d32';
+    desc = '¡Excelente! Estás en un rango muy saludable. Sigue cuidando tu alimentación y actividad física.';
+  } else if (imcR < 30) {
+    cat = 'Sobrepeso'; bgCard = '#fff3e0'; colorCard = '#e65100';
+    desc = 'Estás un poco sobre el peso ideal. Con buena alimentación y más movimiento puedes mejorar.';
+  } else {
+    cat = 'Obesidad'; bgCard = '#fce4ec'; colorCard = '#b71c1c';
+    desc = 'Es importante cuidar tu alimentación. Habla con un especialista y recuerda que los pequeños cambios hacen grandes diferencias.';
+  }
+
+  PD = { nombre, edad, sexo, peso, talla, imc: imcR, cals, cat };
+
+  document.getElementById('imc-nombre-title').textContent = nombre;
+  document.getElementById('r-peso').textContent = peso;
+  document.getElementById('r-talla').textContent = talla;
+  document.getElementById('r-edad').textContent = edad;
+  document.getElementById('imc-num').textContent = imcR.toFixed(1);
+  document.getElementById('imc-cat').textContent = cat;
+  document.getElementById('imc-desc').textContent = desc;
+  document.getElementById('r-cals').textContent = cals + ' kcal';
+
+  const card = document.getElementById('imc-card');
+  card.style.background = bgCard;
+  card.style.color = colorCard;
+
+  mostrar('imc-screen');
+}
+
+function iniciarJuego() {
+  mostrar('game-screen');
+  const canvas = document.getElementById('game-canvas');
+  canvas.width = canvas.offsetWidth;
+
+  GS = {
+    puntos: 0, cals: 0, meta: PD.cals,
+    vidas: 3, tiempo: 60,
+    correctos: 0, incorrectos: 0,
+    items: [], lastSpawn: 0,
+    spawnInterval: 1700,
+    running: true, tick: 0,
+    msgTxt: '', msgColor: '#2e7d32', msgTimer: 0,
+    particles: []
+  };
+
+  document.getElementById('hud-meta').textContent = PD.cals;
+  document.getElementById('hud-vidas').textContent = 3;
+  actualizarHUD();
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!GS.running) { clearInterval(timerInterval); return; }
+    GS.tiempo--;
+    document.getElementById('hud-tiempo').textContent = GS.tiempo;
+    if (GS.tiempo <= 0) { clearInterval(timerInterval); GS.running = false; terminar(); }
+  }, 1000);
+
+  if (raf) cancelAnimationFrame(raf);
+  loop(performance.now());
+}
+
+function loop(ts) {
+  if (!GS.running) return;
+  const canvas = document.getElementById('game-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  GS.tick++;
+
+  if (ts - GS.lastSpawn > GS.spawnInterval) {
+    spawnFood(W);
+    GS.lastSpawn = ts;
+    if (GS.spawnInterval > 850) GS.spawnInterval -= 10;
+  }
+
+  drawBg(ctx, W, H);
+
+  GS.items = GS.items.filter(item => {
+    item.y += item.speed;
+    const sz = 40;
+
+    ctx.save();
+    ctx.font = sz + 'px serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(item.emoji, item.x, item.y);
+    ctx.restore();
+
+    ctx.font = 'bold 11px Barlow, sans-serif';
+    ctx.fillStyle = '#1a1a2e';
+    ctx.textAlign = 'center';
+    const tw = ctx.measureText(item.name).width;
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.beginPath();
+    ctx.roundRect(item.x - tw/2 - 4, item.y + 22, tw + 8, 16, 4);
+    ctx.fill();
+    ctx.fillStyle = item.healthy ? '#1b5e20' : '#b71c1c';
+    ctx.fillText(item.name, item.x, item.y + 30);
+
+    if (item.y > H + 60) {
+      if (item.healthy) {
+        GS.vidas = Math.max(0, GS.vidas - 1);
+        document.getElementById('hud-vidas').textContent = GS.vidas;
+        showMsg('¡Se escapó ' + item.name + '! 😢 -1 vida', '#e12a00');
+        if (GS.vidas <= 0) { GS.running = false; clearInterval(timerInterval); terminar(); }
+      }
+      return false;
+    }
+    return true;
+  });
+
+  GS.particles = GS.particles.filter(p => {
+    p.life--;
+    p.y -= p.vy; p.x += p.vx;
+    ctx.save();
+    ctx.globalAlpha = p.life / 30;
+    ctx.font = 'bold 16px Barlow Condensed, sans-serif';
+    ctx.fillStyle = p.color;
+    ctx.textAlign = 'center';
+    ctx.fillText(p.txt, p.x, p.y);
+    ctx.restore();
+    return p.life > 0;
+  });
+
+  if (GS.msgTimer > 0) {
+    GS.msgTimer--;
+    const el = document.getElementById('game-msg');
+    el.textContent = GS.msgTxt;
+    el.style.color = GS.msgColor;
+    el.style.opacity = 1;
+    el.style.fontWeight = '800';
+    el.style.textShadow = '0 1px 4px rgba(0,0,0,0.3)';
+    el.style.background = GS.msgColor === '#e12a00' ? 'rgba(255,235,230,0.92)' : 'rgba(230,245,230,0.92)';
+    el.style.borderTop = '2px solid ' + GS.msgColor;
+  } else {
+    document.getElementById('game-msg').style.opacity = 0;
+  }
+
+  raf = requestAnimationFrame(loop);
+}
+
+function drawBg(ctx, W, H) {
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, '#87ceeb');
+  grad.addColorStop(0.55, '#b8dfff');
+  grad.addColorStop(0.72, '#c8e6c9');
+  grad.addColorStop(1, '#81c784');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.72)';
+  const t = GS.tick;
+  for (let i = 0; i < 3; i++) {
+    const cx = ((t * 0.25 + i * 210) % (W + 120)) - 60;
+    const cy = 35 + i * 22;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 55, 22, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(cx - 22, cy + 6, 38, 18, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(cx + 22, cy + 6, 38, 18, 0, 0, Math.PI * 2); ctx.fill();
+  }
+
+  ctx.fillStyle = '#4caf50';
+  ctx.beginPath(); ctx.ellipse(W * 0.15, H, 90, 36, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(W * 0.82, H, 110, 40, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = 'rgba(255,255,255,0.6)';
+  ctx.font = 'bold 22px Barlow Condensed, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('¡Toca los alimentos SANOS! 🥗', W / 2, H - 20);
+}
+
+function spawnFood(W) {
+  const hChance = 0.62;
+  const pool = FOODS.filter(f => Math.random() < hChance ? f.healthy : !f.healthy);
+  const food = pool[Math.floor(Math.random() * pool.length)];
+  GS.items.push({
+    ...food,
+    x: 44 + Math.random() * (W - 88),
+    y: -36,
+    speed: 1.5 + Math.random() * 1.8
+  });
+}
+
+function showMsg(txt, color) {
+  GS.msgTxt = txt;
+  GS.msgColor = color;
+  GS.msgTimer = 70;
+}
+
+function actualizarHUD() {
+  document.getElementById('hud-puntos').textContent = GS.puntos;
+  document.getElementById('hud-cals').textContent = GS.cals;
+  const pct = Math.min(100, (GS.cals / GS.meta) * 100).toFixed(1);
+  const bar = document.getElementById('hud-bar');
+  bar.style.width = pct + '%';
+  if (pct >= 100) bar.classList.add('lleno');
+}
+
+document.getElementById('game-canvas').addEventListener('click', function(e) {
+  if (!GS.running) return;
+  const rect = this.getBoundingClientRect();
+  const sx = this.width / rect.width;
+  const sy = this.height / rect.height;
+  const cx = (e.clientX - rect.left) * sx;
+  const cy = (e.clientY - rect.top) * sy;
+
+  for (let i = GS.items.length - 1; i >= 0; i--) {
+    const item = GS.items[i];
+    const dx = cx - item.x, dy = cy - item.y;
+    if (Math.sqrt(dx * dx + dy * dy) < 30) {
+      GS.items.splice(i, 1);
+      if (item.healthy) {
+        const bonus = Math.max(10, Math.round(item.cal / 4) + 12);
+        GS.puntos += bonus;
+        GS.cals += item.cal;
+        GS.correctos++;
+        showMsg('+' + bonus + ' pts · ' + item.name + ' ✅', '#2e7d32');
+        GS.particles.push({
+          x: item.x, y: item.y - 20,
+          txt: '+' + bonus,
+          color: '#2e7d32',
+          vx: (Math.random() - 0.5) * 2,
+          vy: 1.5 + Math.random(),
+          life: 30
+        });
+        actualizarHUD();
+        if (GS.cals >= GS.meta) { GS.running = false; clearInterval(timerInterval); terminar(true); }
+      } else {
+        GS.puntos = Math.max(0, GS.puntos - 15);
+        GS.vidas = Math.max(0, GS.vidas - 1);
+        GS.incorrectos++;
+        document.getElementById('hud-vidas').textContent = GS.vidas;
+        showMsg('❌ ' + item.name + ' no es saludable · −15 pts', '#e12a00');
+        GS.particles.push({
+          x: item.x, y: item.y - 20,
+          txt: '-15',
+          color: '#e12a00',
+          vx: (Math.random() - 0.5) * 2,
+          vy: 1.5 + Math.random(),
+          life: 30
+        });
+        actualizarHUD();
+        if (GS.vidas <= 0) { GS.running = false; clearInterval(timerInterval); terminar(); }
+      }
+      break;
+    }
+  }
+});
+
+function terminar(ganaste) {
+  if (raf) cancelAnimationFrame(raf);
+  const pct = (GS.cals / GS.meta) * 100;
+  const precision = GS.correctos / Math.max(1, GS.correctos + GS.incorrectos);
+
+  let titulo, estrellas, subtit, analisis, tips = [];
+
+  if (ganaste || pct >= 100) {
+    titulo = '¡META <span class="accent">LOGRADA!</span>';
+    estrellas = '⭐⭐⭐';
+    subtit = '¡Alcanzaste tu meta calórica saludable!';
+  } else if (pct >= 70) {
+    titulo = '¡MUY <span class="accent">BIEN!</span>';
+    estrellas = '⭐⭐';
+    subtit = 'Buen desempeño — sigue practicando';
+  } else {
+    titulo = '¡SIGUE <span class="accent">ADELANTE!</span>';
+    estrellas = '⭐';
+    subtit = 'Con práctica lo lograrás';
+  }
+
+  if (precision >= 0.85) {
+    analisis = '¡Excelente selección de alimentos! Demostraste que reconoces muy bien qué comer para estar sano/a. ';
+  } else if (precision >= 0.6) {
+    analisis = 'Buena elección en general. Sigue aprendiendo a reconocer los alimentos más nutritivos. ';
+  } else {
+    analisis = 'Todavía estás aprendiendo a distinguir los alimentos saludables. ¡La práctica hace al maestro! ';
+  }
+
+  if (PD.cat.includes('saludable')) {
+    analisis += 'Tu IMC está en rango verde, ¡sigue así!';
+  } else if (PD.cat.includes('Bajo')) {
+    analisis += 'Recuerda comer más frutas, proteínas y cereales para llegar a tu peso ideal.';
+    tips.push('Come 3 comidas principales y 2 colaciones al día');
+    tips.push('Incluye proteínas en cada comida: huevo, pollo, legumbres');
+    tips.push('Consulta con un nutricionista del programa A Mover Chile');
+  } else {
+    analisis += 'Reducir alimentos procesados y aumentar frutas y verduras te ayudará mucho.';
+    tips.push('Prefiere agua y frutas en lugar de bebidas y golosinas');
+    tips.push('Elige pan integral en lugar de pan blanco o masas');
+  }
+
+  tips.push('Realiza al menos 60 minutos de actividad física cada día');
+  tips.push('Duerme entre 8 y 10 horas para crecer y recuperarte bien');
+  if (GS.incorrectos > 3) tips.push('Revisa con tu profe qué alimentos tienen más nutrientes');
+
+  document.getElementById('res-titulo').innerHTML = titulo;
+  document.getElementById('res-estrellas').textContent = estrellas;
+  document.getElementById('res-sub').textContent = subtit;
+  document.getElementById('rs-puntos').textContent = GS.puntos;
+  document.getElementById('rs-cals').textContent = GS.cals;
+  document.getElementById('rs-correctos').textContent = GS.correctos;
+  document.getElementById('rs-incorrectos').textContent = GS.incorrectos;
+  document.getElementById('res-analisis').textContent = analisis;
+
+  const ul = document.getElementById('res-tips');
+  ul.innerHTML = '';
+  tips.forEach(t => {
+    const li = document.createElement('li');
+    li.textContent = t;
+    ul.appendChild(li);
+  });
+
+  mostrar('result-screen');
+}
+
+function repetirJuego() { mostrar('imc-screen'); }
+</script>
+</body>
+</html>
